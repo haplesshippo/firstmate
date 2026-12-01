@@ -1,0 +1,36 @@
+$ [HEAD] PATH=<system + agy/herdr/tmux/git/jq/python3 only> bin/fm-remote-doctor.sh --backend herdr
+mode=check
+path=/var/folders/rc/dc9x4s_n3h32cr71j4fzwrc00000gn/T//fm-doc-path.esUnNq:/usr/bin:/bin:/usr/sbin:/sbin
+entrypoint=no
+note: not launched through the fixed remote entrypoint; the reported PATH is this caller environment.
+platform=darwin
+required git=/var/folders/rc/dc9x4s_n3h32cr71j4fzwrc00000gn/T//fm-doc-path.esUnNq/git
+required jq=/var/folders/rc/dc9x4s_n3h32cr71j4fzwrc00000gn/T//fm-doc-path.esUnNq/jq
+required herdr=/var/folders/rc/dc9x4s_n3h32cr71j4fzwrc00000gn/T//fm-doc-path.esUnNq/herdr
+required tasks-axi=MISSING
+required treehouse=MISSING
+required harness=agy:/var/folders/rc/dc9x4s_n3h32cr71j4fzwrc00000gn/T//fm-doc-path.esUnNq/agy
+optional tmux=/var/folders/rc/dc9x4s_n3h32cr71j4fzwrc00000gn/T//fm-doc-path.esUnNq/tmux
+optional no-mistakes=absent
+optional gh=absent
+check herdr=ok: /var/folders/rc/dc9x4s_n3h32cr71j4fzwrc00000gn/T//fm-doc-path.esUnNq/herdr
+check gui-session=ok: gui/501
+check remote-job-worker=fixable: /Users/admin/Library/LaunchAgents/dev.firstmate.remote-job.plist does not match the Firstmate-owned Aqua worker contract
+check remote-job-worker-loaded=fixable: dev.firstmate.remote-job is not loaded in gui/501
+check remote-job-probe=fixable: the remote job worker has not reported a fresh probe
+check launchagent=fixable: no Firstmate herdr launch agent at /Users/admin/Library/LaunchAgents/dev.firstmate.herdr.fm-remote.plist
+check launchagent-scope=skip: no launch agent is installed yet
+check launchagent-loaded=fixable: dev.firstmate.herdr.fm-remote is not loaded into gui/501
+check herdr-server=fixable: the herdr server for session fm-remote is not running
+check entrypoint-link=skip: this run did not come through the fixed remote entrypoint
+action: remote-job-worker: rerun this command with --fix to write dev.firstmate.remote-job
+action: remote-job-worker-loaded: rerun this command with --fix to bootstrap the worker
+action: remote-job-probe: rerun this command with --fix to restart the worker, then rerun through fm-on.sh
+action: launchagent: rerun this command with --fix to install it
+action: launchagent-loaded: rerun this command with --fix to bootstrap and start it
+action: herdr-server: rerun this command with --fix to start it
+error: required tools do not resolve on the remote runtime PATH: tasks-axi treehouse
+fix: install each one where it resolves on the path reported above, or put a wrapper script for it in /Users/admin/.local/bin, which is always on that PATH.
+fix: tools in an unselected nvm version or outside the discovered asdf or mise paths need an absolute wrapper; see docs/remote-secondmates.md for the wrapper recipe.
+error: this host is not ready for a remote second mate; unresolved: remote-job-worker remote-job-worker-loaded remote-job-probe launchagent launchagent-loaded herdr-server
+exit=1

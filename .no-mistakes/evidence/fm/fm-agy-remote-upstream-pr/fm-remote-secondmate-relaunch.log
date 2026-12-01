@@ -1,0 +1,11 @@
+ok - a successful remote relaunch republishes the parent's harness, model, and effort
+ok - a remote relaunch records the identity the host confirmed
+ok - a refused remote relaunch leaves the parent's record untouched
+ok - a local secondmate is refused by the remote relaunch tool
+ok - a remote relaunch keeps an already-armed PR poll authenticating
+ok - a remote relaunch onto agy republishes the parent's harness, model, and effort
+ok - host-local remote launch accepts agy, pre-registers workspace trust, and records the fm-remote endpoint
+ok - host-local remote relaunch validates agy effort and passes the harness gate into fm-control
+ok - parent-side remote spawn gate accepts agy and validates its effort
+ok - host-local retirement removes an agy mate's home cleanly
+ALL TESTS PASSED

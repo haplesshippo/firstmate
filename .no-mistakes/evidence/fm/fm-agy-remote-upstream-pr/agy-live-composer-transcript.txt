@@ -1,0 +1,37 @@
+Live agy 1.5.21 composer captured from a real agy TUI on a lab tmux socket, classified by bin/fm-composer-lib.sh fm_composer_classify_screen (herdr caps).
+
+=== agy-live-postturn-idle (plain capture, tail)
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+>
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+? for shortcuts                                                                              auto · Gemini 4 Neon · high
+--- classification
+herdr-caps identity=$'agy\tidle' -> empty
+herdr-caps identity=$'agy\tworking' -> unknown
+herdr-caps identity=$'zsh\t'     -> unknown
+herdr-caps identity=probe-absent -> unknown
+no identity arg -> need-identity
+
+=== agy-live-draft (plain capture, tail)
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+> testdraft
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                             auto · Gemini 4 Neon · high
+--- classification
+herdr-caps identity=$'agy\tidle' -> pending
+herdr-caps identity=$'agy\tworking' -> pending
+herdr-caps identity=$'zsh\t'     -> unknown
+herdr-caps identity=probe-absent -> unknown
+no identity arg -> need-identity
+
+=== agy-live-idle (plain capture, tail)
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+> Auto mode: edits & safe commands auto-approved (shift+tab to cycle)
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+? for shortcuts                                                                              auto · Gemini 4 Neon · high
+--- classification
+herdr-caps identity=$'agy\tidle' -> pending
+herdr-caps identity=$'agy\tworking' -> pending
+herdr-caps identity=$'zsh\t'     -> unknown
+herdr-caps identity=probe-absent -> unknown
+no identity arg -> need-identity
